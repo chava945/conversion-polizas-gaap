@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter
 from sqlalchemy import select
 from ..models.catalogos import *
 from ..schemas.catalogos import CatBase

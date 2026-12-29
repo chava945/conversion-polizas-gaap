@@ -2,6 +2,7 @@ from fastapi import FastAPI, HTTPException, status
 from sqlalchemy import text
 from .database import DB_DEPENDENCY
 from .routers import catalogos
+from .routers import cuenta_mapeo
 
 app = FastAPI(
     title="Contpaqi Job Processor API",
@@ -24,3 +25,4 @@ def health(db: DB_DEPENDENCY):
 
 
 app.include_router(catalogos.router)
+app.include_router(cuenta_mapeo.router)

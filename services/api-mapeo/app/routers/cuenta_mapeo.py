@@ -46,12 +46,14 @@ def set_cuenta_mapeo(
     except IntegrityError:
         db.rollback()
         raise HTTPException(
-            status_code=409, detail="La cuenta ya existe o un catálogo no es válido"
+            status_code=status.HTTP_409_CONFLICT,
+            detail="La cuenta ya existe o un catálogo no es válido",
         )
     except Exception:
         db.rollback()
         raise HTTPException(
-            status_code=500, detail="No se pudo guardar el mapeo de cuenta"
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="No se pudo guardar el mapeo de cuenta",
         )
 
 

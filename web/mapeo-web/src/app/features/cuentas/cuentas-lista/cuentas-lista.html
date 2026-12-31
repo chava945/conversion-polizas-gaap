@@ -1,0 +1,58 @@
+<div class="tabla-scroll">
+  <table>
+    <thead>
+      <tr>
+        <th>Cuenta</th>
+        <th>Descripción</th>
+        <th>Nivel Jerarquico</th>
+        <th>Estado Financiero</th>
+        <th>Naturaleza</th>
+        <th>Tipo Cuenta</th>
+        <th>Moneda</th>
+        <th>Centro Costo</th>
+        <th>Codigo Agrupador</th>
+        <th>Cuenta Corporativa</th>
+        <th>Descripcion Corporativo</th>
+        <th>Clasificacion Corporativo</th>
+        <th>Tipo Mapping</th>
+        <th>Regla Mapping</th>
+        <th>GAAP Coporativo</th>
+        <th>Diferencia Contable</th>
+        <th>Codigo Diferencia</th>
+        <th>Ajuste Requerido</th>
+        <th>Cuenta Ajuste</th>
+        <th>Regla FX</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (c of cuentas(); track c.id) {
+        <tr>
+          <td>{{ c.cuenta_mx }}</td>
+          <td>{{ c.descripcion_mx }}</td>
+          <td>{{ c.nivel_jerarquico }}</td>
+          <td>{{ c.estado_financiero }}</td>
+          <td>{{ c.naturaleza }}</td>
+          <td>{{ c.tipo_cuenta }}</td>
+          <td>{{ c.moneda }}</td>
+          <td>{{ c.centro_costo }}</td>
+          <td>{{ c.codigo_agrupador_sat }}</td>
+          <td>{{ c.cuenta_corporativa }}</td>
+          <td>{{ c.descripcion_corporativa }}</td>
+          <td>{{ c.clasificacion_corporativo }}</td>
+          <td>{{ c.tipo_mapping }}</td>
+          <td>{{ c.regla_mapping }}</td>
+          <td>{{ c.gaap_corporativo }}</td>
+          <td>{{ c.diferencia_contable }}</td>
+          <td>{{ c.codigo_diferencia }}</td>
+          <td>{{ c.ajuste_requerido ? 'Sí' : 'No' }}</td>
+          <td>{{ c.cuenta_ajuste }}</td>
+          <td>{{ c.regla_fx }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="21">Todavía no hay cuentas. Crea la primera con el formulario.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

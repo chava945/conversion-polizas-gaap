@@ -1,0 +1,51 @@
+<form [formGroup]="form" (ngSubmit)="guardar()">
+  <input formControlName="cuenta_mx" placeholder="Cuenta MX" />
+  <input formControlName="descripcion_mx" placeholder="Descripción MX" />
+  <select formControlName="estado_financiero_id">
+    <option [ngValue]="null">Sin definir</option>
+    @for (item of estadosF$ | async; track item.id) {
+      <option [ngValue]="item.id">{{ item.descripcion }}</option>
+    }
+  </select>
+  <select formControlName="moneda_id">
+    <option [ngValue]="null">Sin definir</option>
+    @for (item of monedas$ | async; track item.id) {
+      <option [ngValue]="item.id">{{ item.descripcion }}</option>
+    }
+  </select>
+  <select formControlName="nivel_jerarquico_id">
+    <option [ngValue]="null">Sin definir</option>
+    @for (item of nivelJerarquico$ | async; track item.id) {
+      <option [ngValue]="item.id">{{ item.descripcion }}</option>
+    }
+  </select>
+  <select formControlName="naturaleza_id">
+    <option [ngValue]="null">Sin definir</option>
+    @for (item of naturaleza$ | async; track item.id) {
+      <option [ngValue]="item.id">{{ item.descripcion }}</option>
+    }
+  </select>
+  <select formControlName="regla_mapping_id">
+    <option [ngValue]="null">Sin definir</option>
+    @for (item of reglaMapping$ | async; track item.id) {
+      <option [ngValue]="item.id">{{ item.descripcion }}</option>
+    }
+  </select>
+
+  <select formControlName="tipo_cuenta_id">
+    <option [ngValue]="null">Sin definir</option>
+    @for (item of tipoCuenta$ | async; track item.id) {
+      <option [ngValue]="item.id">{{ item.descripcion }}</option>
+    }
+  </select>
+  <select formControlName="tipo_mapping_id">
+    <option [ngValue]="null">Sin definir</option>
+    @for (item of tipoMapping$ | async; track item.id) {
+      <option [ngValue]="item.id">{{ item.descripcion }}</option>
+    }
+  </select>
+  @if (mensaje()) {
+    <p>{{ mensaje() }}</p>
+  }
+  <button type="submit" [disabled]="form.invalid">Guardar</button>
+</form>
